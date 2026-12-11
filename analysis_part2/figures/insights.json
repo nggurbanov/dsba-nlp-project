@@ -1,0 +1,374 @@
+{
+ "consensus": {
+  "pooled_spec": 0.6635772995780591,
+  "pooled_logic": 0.5914657957244656,
+  "stratified_diff": 0.00500240982059405,
+  "stratified_ci": [
+   -0.04082607761588042,
+   0.05278159364617797
+  ],
+  "share_boot_above_0": 0.5705,
+  "by_benchmark": {
+   "bigcodebench_hard": {
+    "spec_n": 122,
+    "spec": 0.716100737704918,
+    "logic_n": 77,
+    "logic": 0.7337044155844156
+   },
+   "contestforge_2026": {
+    "spec_n": 14,
+    "spec": 0.6595235714285714,
+    "logic_n": 114,
+    "logic": 0.5007621929824562
+   },
+   "evalplus": {
+    "spec_n": 26,
+    "spec": 0.9499542307692308,
+    "logic_n": 12,
+    "logic": 0.7708333333333334
+   },
+   "livecodebench": {
+    "spec_n": 11,
+    "spec": 0.5643936363636364,
+    "logic_n": 61,
+    "logic": 0.6152809836065574
+   },
+   "maxxbench": {
+    "spec_n": 30,
+    "spec": 0.38333233333333333,
+    "logic_n": 28,
+    "logic": 0.42261821428571433
+   },
+   "scicode_verified": {
+    "spec_n": 17,
+    "spec": 0.6478294117647059,
+    "logic_n": 75,
+    "logic": 0.7096828000000001
+   },
+   "terminal_bench_3": {
+    "spec_n": 8,
+    "spec": 0.42708250000000003,
+    "logic_n": 27,
+    "logic": 0.44753074074074073
+   },
+   "terminal_bench_science": {
+    "spec_n": 9,
+    "spec": 0.42592555555555556,
+    "logic_n": 27,
+    "logic": 0.42592518518518524
+   }
+  }
+ },
+ "selection_gap": {
+  "all|gpt-6-luna@max": {
+   "selected": 0.800372,
+   "oracle": 0.85641,
+   "gap": 0.056038,
+   "n_tasks": 390
+  },
+  "all|gpt-6-luna@none": {
+   "selected": 0.703414,
+   "oracle": 0.788804,
+   "gap": 0.08539,
+   "n_tasks": 393
+  },
+  "all|muse-ember-1.1-free@low": {
+   "selected": 0.781401,
+   "oracle": 0.854962,
+   "gap": 0.073561,
+   "n_tasks": 393
+  },
+  "contestforge_2026|gpt-6-luna@max": {
+   "selected": 0.937638,
+   "oracle": 0.988372,
+   "gap": 0.050734,
+   "n_tasks": 86
+  },
+  "contestforge_2026|gpt-6-luna@none": {
+   "selected": 0.649304,
+   "oracle": 0.842697,
+   "gap": 0.193392,
+   "n_tasks": 89
+  },
+  "contestforge_2026|muse-ember-1.1-free@low": {
+   "selected": 0.817549,
+   "oracle": 0.977528,
+   "gap": 0.159979,
+   "n_tasks": 89
+  }
+ },
+ "selectors": {
+  "all|gpt-6-luna@max": {
+   "naive": {
+    "acc": 0.800372,
+    "gain_vs_naive": 0.0,
+    "cost": 0.02276007
+   },
+   "codet_self": {
+    "acc": 0.809542,
+    "gain_vs_naive": 0.009170000000000011,
+    "cost": 0.027591
+   },
+   "cluster_self": {
+    "acc": 0.809469,
+    "gain_vs_naive": 0.009097000000000022,
+    "cost": 0.027591
+   },
+   "rerank_self": {
+    "acc": 0.817949,
+    "gain_vs_naive": 0.017577000000000065,
+    "cost": 0.02536545
+   }
+  },
+  "contestforge_2026|gpt-6-luna@max": {
+   "naive": {
+    "acc": 0.937638,
+    "gain_vs_naive": 0.0,
+    "cost": 0.05782895
+   },
+   "codet_self": {
+    "acc": 0.960825,
+    "gain_vs_naive": 0.02318700000000007,
+    "cost": 0.06211562
+   },
+   "cluster_self": {
+    "acc": 0.960825,
+    "gain_vs_naive": 0.02318700000000007,
+    "cost": 0.06211562
+   },
+   "rerank_self": {
+    "acc": 0.976744,
+    "gain_vs_naive": 0.039105999999999974,
+    "cost": 0.06302864
+   }
+  },
+  "all|gpt-6-luna@none": {
+   "naive": {
+    "acc": 0.703414,
+    "gain_vs_naive": 0.0,
+    "cost": 0.00403684
+   },
+   "codet_self": {
+    "acc": 0.72025,
+    "gain_vs_naive": 0.016835999999999962,
+    "cost": 0.00474178
+   },
+   "cluster_self": {
+    "acc": 0.720571,
+    "gain_vs_naive": 0.017156999999999978,
+    "cost": 0.00474178
+   },
+   "rerank_self": {
+    "acc": 0.709924,
+    "gain_vs_naive": 0.006510000000000016,
+    "cost": 0.00445204
+   }
+  },
+  "contestforge_2026|gpt-6-luna@none": {
+   "naive": {
+    "acc": 0.649304,
+    "gain_vs_naive": 0.0,
+    "cost": 0.00692418
+   },
+   "codet_self": {
+    "acc": 0.684109,
+    "gain_vs_naive": 0.034804999999999975,
+    "cost": 0.0074953
+   },
+   "cluster_self": {
+    "acc": 0.697753,
+    "gain_vs_naive": 0.048448999999999964,
+    "cost": 0.0074953
+   },
+   "rerank_self": {
+    "acc": 0.685393,
+    "gain_vs_naive": 0.03608900000000004,
+    "cost": 0.00743921
+   }
+  },
+  "all|muse-ember-1.1-free@low": {
+   "naive": {
+    "acc": 0.781401,
+    "gain_vs_naive": 0.0,
+    "cost": 0.01629737
+   },
+   "codet_self": {
+    "acc": 0.791545,
+    "gain_vs_naive": 0.010144000000000042,
+    "cost": 0.01842995
+   },
+   "cluster_self": {
+    "acc": 0.790146,
+    "gain_vs_naive": 0.008745000000000003,
+    "cost": 0.01842995
+   },
+   "rerank_self": {
+    "acc": 0.788804,
+    "gain_vs_naive": 0.007402999999999937,
+    "cost": 0.01765642
+   }
+  },
+  "contestforge_2026|muse-ember-1.1-free@low": {
+   "naive": {
+    "acc": 0.817549,
+    "gain_vs_naive": 0.0,
+    "cost": 0.03161302
+   },
+   "codet_self": {
+    "acc": 0.835674,
+    "gain_vs_naive": 0.018125000000000058,
+    "cost": 0.03378744
+   },
+   "cluster_self": {
+    "acc": 0.830698,
+    "gain_vs_naive": 0.013149000000000077,
+    "cost": 0.03378744
+   },
+   "rerank_self": {
+    "acc": 0.853933,
+    "gain_vs_naive": 0.03638400000000008,
+    "cost": 0.03366222
+   }
+  }
+ },
+ "bandwidth": {
+  "gpt-6-luna@max": {
+   "0": {
+    "selected": 0.765385,
+    "false_pass": 0.0
+   },
+   "1": {
+    "selected": 0.785027,
+    "false_pass": 0.158562
+   },
+   "2": {
+    "selected": 0.798025,
+    "false_pass": 0.11768
+   },
+   "all": {
+    "selected": 0.800372,
+    "false_pass": 0.115333
+   }
+  },
+  "gpt-6-luna@none": {
+   "0": {
+    "selected": 0.618957,
+    "false_pass": 0.0
+   },
+   "1": {
+    "selected": 0.677133,
+    "false_pass": 0.258618
+   },
+   "2": {
+    "selected": 0.698322,
+    "false_pass": 0.199261
+   },
+   "all": {
+    "selected": 0.703414,
+    "false_pass": 0.191624
+   }
+  },
+  "muse-ember-1.1-free@low": {
+   "0": {
+    "selected": 0.732188,
+    "false_pass": 0.0
+   },
+   "1": {
+    "selected": 0.767306,
+    "false_pass": 0.194208
+   },
+   "2": {
+    "selected": 0.778796,
+    "false_pass": 0.152184
+   },
+   "all": {
+    "selected": 0.781401,
+    "false_pass": 0.147034
+   }
+  }
+ },
+ "spread_n1": {
+  "evalplus": {
+   "accs": {
+    "gpt-6.2-sol@xhigh": 0.9,
+    "gpt-6-luna@max": 0.903125,
+    "gpt-6-luna@none": 0.890625,
+    "muse-ember-1.1-free@low": 0.873437,
+    "muse-ember-1.1-free@max": 0.9125
+   },
+   "spread": 0.03906299999999996
+  },
+  "contestforge_2026": {
+   "accs": {
+    "gpt-6.2-sol@xhigh": 0.988764,
+    "gpt-6-luna@max": 0.902154,
+    "gpt-6-luna@none": 0.455056,
+    "muse-ember-1.1-free@low": 0.747191,
+    "muse-ember-1.1-free@max": 0.86553
+   },
+   "spread": 0.533708
+  },
+  "livecodebench": {
+   "accs": {
+    "gpt-6.2-sol@xhigh": 0.9625,
+    "gpt-6-luna@max": 0.828125,
+    "gpt-6-luna@none": 0.70625,
+    "muse-ember-1.1-free@low": 0.878125,
+    "muse-ember-1.1-free@max": 0.923958
+   },
+   "spread": 0.25625
+  },
+  "bigcodebench_hard": {
+   "accs": {
+    "gpt-6.2-sol@xhigh": 0.4625,
+    "gpt-6-luna@max": 0.428125,
+    "gpt-6-luna@none": 0.429688,
+    "muse-ember-1.1-free@low": 0.435937,
+    "muse-ember-1.1-free@max": 0.440625
+   },
+   "spread": 0.034375000000000044
+  },
+  "scicode_verified": {
+   "accs": {
+    "gpt-6.2-sol@xhigh": 0.859375,
+    "gpt-6-luna@max": 0.744141,
+    "gpt-6-luna@none": 0.634766,
+    "muse-ember-1.1-free@low": 0.722656,
+    "muse-ember-1.1-free@max": 0.753968
+   },
+   "spread": 0.22460899999999995
+  }
+ },
+ "width_depth": {
+  "luna_none_parallel_x8": {
+   "n_tasks": 393,
+   "acc": 0.7034138422391858,
+   "cost": 0.004036841984732824,
+   "cost_per_solved": 0.005738928838651079
+  },
+  "luna_none_repair_x8": {
+   "n_tasks": 393,
+   "acc": 0.7277352697201017,
+   "cost": 0.001055357582697201,
+   "cost_per_solved": 0.0014501943585929372
+  },
+  "luna_max_x1": {
+   "n_tasks": 393,
+   "acc": 0.7650552926208652,
+   "cost": 0.0029136654198473285,
+   "cost_per_solved": 0.0038084377011051405
+  },
+  "luna_max_repair_x8": {
+   "n_tasks": 393,
+   "acc": 0.8447836539440203,
+   "cost": 0.0039293597201017815,
+   "cost_per_solved": 0.004651320727806318
+  },
+  "sol_x1": {
+   "n_tasks": 393,
+   "acc": 0.8371501170483461,
+   "cost": 0.024009762086513998,
+   "cost_per_solved": 0.028680354452040785
+  }
+ }
+}

@@ -1,0 +1,197 @@
+# Locked 8-benchmark, 4-tier complexity ladder for the Test-Time Compute Coding Study
+# Matches EXPERIMENT_SPEC.md (Lever 1) and TASKS.md (Stage 1 sizing)
+
+benchmarks:
+  evalplus:
+    id: "evalplus"
+    name: "EvalPlus (HumanEval+ / MBPP+)"
+    tier: 0
+    regime: "classic_leaked_control"
+    backend: "python_sandbox"
+    task_type: "function"
+    source: "evalplus/humanevalplus"
+    extra_sources:
+      - "evalplus/mbppplus"
+    freshness: "2024-05"
+    stage1_limit: 80
+    sampling_strategy: "stratified"
+    max_n: 8
+    max_repair_turns: 8
+    supports_repair: true
+    supports_prompt_div: true
+    visible_tests_source: "base"
+    hidden_tests_source: "plus"
+    test_timeout_s: 10
+    task_timeout_s: 60
+    memory_limit_mb: 1024
+    notes: "Intentional leaked control; built-in base tests visible, 80x plus tests hidden."
+
+  contestforge_2026:
+    id: "contestforge_2026"
+    aliases:
+      - "atcoder_2026"
+    name: "ContestForge (Nov 2026 Post-Cutoff)"
+    tier: 1
+    regime: "algorithmic_post_cutoff"
+    backend: "python_sandbox"
+    task_type: "stdin_stdout"
+    source: "eventvoid/ContestForge"
+    freshness: "2026-11-19"
+    stage1_limit: null  # All 89 verified exact-output tasks (solves==4, rating<=2000)
+    total_available: 89
+    sampling_strategy: "all"
+    max_n: 8
+    max_repair_turns: 8
+    supports_repair: true
+    supports_prompt_div: true
+    visible_tests_source: "examples"
+    hidden_tests_source: "tests_small_edge_med_max"
+    test_timeout_s: 5
+    task_timeout_s: 60
+    memory_limit_mb: 1024
+    notes: "Strictly post-cutoff MIT competitive programming benchmark (Nov 2026); replaces gated atcoder_abc_contests."
+
+  livecodebench:
+    id: "livecodebench"
+    name: "LiveCodeBench (v6 medium/hard)"
+    tier: 1
+    regime: "algorithmic_known"
+    backend: "python_sandbox"
+    task_type: "stdin_stdout"
+    source: "livecodebench/code_generation_lite"
+    version: "v6"
+    difficulty_filter:
+      - "medium"
+      - "hard"
+    freshness: "2025-2026"
+    stage1_limit: 80
+    sampling_strategy: "stratified_difficulty"
+    max_n: 8
+    max_repair_turns: 8
+    supports_repair: true
+    supports_prompt_div: true
+    visible_tests_source: "public_test_cases"
+    hidden_tests_source: "private_test_cases"
+    test_timeout_s: 10
+    task_timeout_s: 90
+    memory_limit_mb: 1024
+    notes: "Native public_test_cases visible, private_test_cases hidden."
+
+  bigcodebench_hard:
+    id: "bigcodebench_hard"
+    name: "BigCodeBench-Hard"
+    tier: 2
+    regime: "practical_libraries"
+    backend: "python_sandbox"
+    task_type: "function"
+    source: "bigcode/bigcodebench-hard"
+    freshness: "2024-2025"
+    stage1_limit: 80
+    total_available: 148
+    sampling_strategy: "deterministic_subset"
+    max_n: 8
+    max_repair_turns: 8
+    supports_repair: true
+    supports_prompt_div: true
+    visible_tests_source: "docstring_or_simple_1_to_2"
+    hidden_tests_source: "held_out_unit_suite"
+    offline_visible_splits:
+      - "1_to_2_visible"
+      - "zero_visible"
+    test_timeout_s: 30
+    task_timeout_s: 120
+    memory_limit_mb: 2048
+    notes: "Supports offline comparison between 1–2 simple visible tests vs. 0 visible tests."
+
+  scicode_verified:
+    id: "scicode_verified"
+    name: "SciCode-Verified"
+    tier: 2
+    regime: "scientific_coding"
+    backend: "python_sandbox"
+    task_type: "function"
+    source: "shhu2001/SciCode-Verified"
+    freshness: "2026-11-11"
+    stage1_limit: null  # All 64 tasks
+    total_available: 64
+    sampling_strategy: "all"
+    max_n: 8
+    max_repair_turns: 8
+    supports_repair: true
+    supports_prompt_div: true
+    visible_tests_source: "simple_1_to_2"
+    hidden_tests_source: "held_out_verified_unit_suite"
+    offline_visible_splits:
+      - "1_to_2_visible"
+      - "zero_visible"
+    test_timeout_s: 30
+    task_timeout_s: 120
+    memory_limit_mb: 2048
+    notes: "Fresh verified scientific coding benchmark (all 64 tasks); supports 1–2 vs 0 visible offline."
+
+  terminal_bench_3:
+    id: "terminal_bench_3"
+    name: "Terminal-Bench 3.0"
+    tier: 3
+    regime: "agentic_terminal"
+    backend: "harbor_pier"
+    task_type: "harbor"
+    source: "harborframework/terminal-bench-3.0"
+    freshness: "2026-08"
+    stage1_limit: 20
+    sampling_strategy: "stratified"
+    max_n: 4
+    max_repair_turns: 1
+    supports_repair: false
+    supports_prompt_div: false
+    visible_tests_source: "in_container_self_checks"
+    hidden_tests_source: "harbor_verifier_tests"
+    agent_timeout_s: 600
+    verifier_timeout_s: 180
+    task_timeout_s: 780
+    notes: "Multi-turn Docker agentic terminal tasks run via Harbor/Pier."
+
+  terminal_bench_science:
+    id: "terminal_bench_science"
+    name: "Terminal-Bench-Science"
+    tier: 3
+    regime: "agentic_science"
+    backend: "harbor_pier"
+    task_type: "harbor"
+    source: "harborframework/terminal-bench-science-lfs"
+    freshness: "2026-12-09"
+    stage1_limit: 20
+    sampling_strategy: "stratified"
+    max_n: 4
+    max_repair_turns: 1
+    supports_repair: false
+    supports_prompt_div: false
+    visible_tests_source: "in_container_self_checks"
+    hidden_tests_source: "harbor_verifier_tests"
+    agent_timeout_s: 600
+    verifier_timeout_s: 180
+    task_timeout_s: 780
+    notes: "AA v5.0.2 agentic science/coding tasks run via Harbor/Pier."
+
+  maxxbench:
+    id: "maxxbench"
+    name: "MaxxBench (Pier)"
+    tier: 4
+    regime: "mutated_multifile_repos"
+    backend: "harbor_pier"
+    task_type: "harbor"
+    source: "unlap-labs/maxxbench"
+    freshness: "anti_leak_mutations"
+    stage1_limit: null  # All 89 tasks
+    total_available: 89
+    sampling_strategy: "all"
+    max_n: 4
+    max_repair_turns: 1
+    supports_repair: false
+    supports_prompt_div: false
+    visible_tests_source: "repo_test_suite"
+    hidden_tests_source: "pier_hidden_verifier_tests"
+    agent_timeout_s: 900
+    verifier_timeout_s: 240
+    task_timeout_s: 1140
+    notes: "VKR synergy held-out mutated multi-file repository benchmark (all 89 tasks) in Pier."
