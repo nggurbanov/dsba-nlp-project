@@ -1,0 +1,313 @@
+{
+  "metadata": {
+    "n_attempt_records": 22602,
+    "n_selector_records": 7673,
+    "n_sol_reference_tasks": 443,
+    "bootstrap_resamples": 2000,
+    "seed": 42,
+    "large_ref_model": "gpt-6.2-sol",
+    "fixed_verifier_model": "gpt-6-luna"
+  },
+  "parallel": {
+    "evalplus": {
+      "gpt-6.2-sol": {
+        "n_tasks": 80,
+        "selected_acc": 0.9
+      },
+      "gpt-6-luna": {
+        "n_tasks": 80,
+        "selected_acc": 0.9125
+      },
+      "muse-ember-1.1-free": {
+        "n_tasks": 80,
+        "selected_acc": 0.921875
+      },
+      "lfm-3-1.7b": {
+        "n_tasks": 80,
+        "selected_acc": 0.859375
+      }
+    },
+    "contestforge_2026": {
+      "gpt-6.2-sol": {
+        "n_tasks": 89,
+        "selected_acc": 0.988764
+      },
+      "gpt-6-luna": {
+        "n_tasks": 89,
+        "selected_acc": 0.935995
+      },
+      "muse-ember-1.1-free": {
+        "n_tasks": 81,
+        "selected_acc": 0.91358
+      },
+      "lfm-3-1.7b": {
+        "n_tasks": 89,
+        "selected_acc": 0.258427
+      }
+    },
+    "livecodebench": {
+      "gpt-6.2-sol": {
+        "n_tasks": 80,
+        "selected_acc": 0.9625
+      },
+      "gpt-6-luna": {
+        "n_tasks": 80,
+        "selected_acc": 0.871562
+      },
+      "muse-ember-1.1-free": {
+        "n_tasks": 76,
+        "selected_acc": 0.927632
+      },
+      "lfm-3-1.7b": {
+        "n_tasks": 80,
+        "selected_acc": 0.578125
+      }
+    },
+    "bigcodebench_hard": {
+      "gpt-6.2-sol": {
+        "n_tasks": 80,
+        "selected_acc": 0.4625
+      },
+      "gpt-6-luna": {
+        "n_tasks": 80,
+        "selected_acc": 0.449167
+      },
+      "muse-ember-1.1-free": {
+        "n_tasks": 80,
+        "selected_acc": 0.478125
+      },
+      "lfm-3-1.7b": {
+        "n_tasks": 80,
+        "selected_acc": 0.323958
+      }
+    },
+    "scicode_verified": {
+      "gpt-6.2-sol": {
+        "n_tasks": 64,
+        "selected_acc": 0.859375
+      },
+      "gpt-6-luna": {
+        "n_tasks": 64,
+        "selected_acc": 0.800223
+      },
+      "muse-ember-1.1-free": {
+        "n_tasks": 62,
+        "selected_acc": 0.811828
+      },
+      "lfm-3-1.7b": {
+        "n_tasks": 64,
+        "selected_acc": 0.329427
+      }
+    },
+    "maxxbench": {
+      "gpt-6.2-sol": {
+        "n_tasks": 20,
+        "selected_acc": 0.65
+      },
+      "gpt-6-luna": {
+        "n_tasks": 20,
+        "selected_acc": 0.204167
+      },
+      "muse-ember-1.1-free": {
+        "n_tasks": 20,
+        "selected_acc": 0.258333
+      },
+      "lfm-3-1.7b": {
+        "n_tasks": 20,
+        "selected_acc": 0.0
+      }
+    },
+    "terminal_bench_3": {
+      "gpt-6.2-sol": {
+        "n_tasks": 15,
+        "selected_acc": 0.266667
+      },
+      "gpt-6-luna": {
+        "n_tasks": 15,
+        "selected_acc": 0.022222
+      },
+      "muse-ember-1.1-free": {
+        "n_tasks": 15,
+        "selected_acc": 0.133333
+      },
+      "lfm-3-1.7b": {
+        "n_tasks": 15,
+        "selected_acc": 0.0
+      }
+    },
+    "terminal_bench_science": {
+      "gpt-6.2-sol": {
+        "n_tasks": 15,
+        "selected_acc": 0.533333
+      },
+      "gpt-6-luna": {
+        "n_tasks": 15,
+        "selected_acc": 0.0
+      },
+      "muse-ember-1.1-free": {
+        "n_tasks": 15,
+        "selected_acc": 0.0
+      },
+      "lfm-3-1.7b": {
+        "n_tasks": 15,
+        "selected_acc": 0.0
+      }
+    }
+  },
+  "repair_at_eight": [
+    {
+      "model_id": "gpt-6-luna",
+      "scope": "all",
+      "n_tasks": 393,
+      "selected_acc": 0.844784,
+      "mean_list_cost_usd": 0.00392936,
+      "mean_active_flops": null,
+      "n_paired_vs_sol": 393,
+      "diff_vs_sol": 0.007634
+    },
+    {
+      "model_id": "lfm-3-1.7b",
+      "scope": "all",
+      "n_tasks": 393,
+      "selected_acc": 0.498728,
+      "mean_list_cost_usd": 0.00833029,
+      "mean_active_flops": 160150727735368.97,
+      "n_paired_vs_sol": 393,
+      "diff_vs_sol": -0.338422
+    },
+    {
+      "model_id": "lfm-3-1.7b",
+      "scope": "bigcodebench_hard",
+      "n_tasks": 80,
+      "selected_acc": 0.4125,
+      "mean_list_cost_usd": 0.00580519,
+      "mean_active_flops": 113935445000000.0,
+      "n_paired_vs_sol": 80,
+      "diff_vs_sol": -0.05
+    },
+    {
+      "model_id": "lfm-3-1.7b",
+      "scope": "contestforge_2026",
+      "n_tasks": 89,
+      "selected_acc": 0.258427,
+      "mean_list_cost_usd": 0.00652479,
+      "mean_active_flops": 112482352808988.77,
+      "n_paired_vs_sol": 89,
+      "diff_vs_sol": -0.730337
+    },
+    {
+      "model_id": "lfm-3-1.7b",
+      "scope": "evalplus",
+      "n_tasks": 80,
+      "selected_acc": 0.9,
+      "mean_list_cost_usd": 0.00076565,
+      "mean_active_flops": 13679730000000.0,
+      "n_paired_vs_sol": 80,
+      "diff_vs_sol": 0.0
+    },
+    {
+      "model_id": "lfm-3-1.7b",
+      "scope": "livecodebench",
+      "n_tasks": 80,
+      "selected_acc": 0.65,
+      "mean_list_cost_usd": 0.00690757,
+      "mean_active_flops": 123406357500000.0,
+      "n_paired_vs_sol": 80,
+      "diff_vs_sol": -0.3125
+    },
+    {
+      "model_id": "lfm-3-1.7b",
+      "scope": "scicode_verified",
+      "n_tasks": 64,
+      "selected_acc": 0.25,
+      "mean_list_cost_usd": 0.02523167,
+      "mean_active_flops": 513227875000000.0,
+      "n_paired_vs_sol": 64,
+      "diff_vs_sol": -0.609375
+    },
+    {
+      "model_id": "muse-ember-1.1-free",
+      "scope": "all",
+      "n_tasks": 390,
+      "selected_acc": 0.823077,
+      "mean_list_cost_usd": 0.00577517,
+      "mean_active_flops": null,
+      "n_paired_vs_sol": 390,
+      "diff_vs_sol": -0.012821
+    }
+  ],
+  "paired_at_four": [
+    {
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "max",
+      "n_tasks": 393,
+      "parallel_acc": 0.796886,
+      "repair_acc": 0.83715,
+      "diff_repair_minus_parallel": 0.040264,
+      "diff_ci_low": 0.014268,
+      "diff_ci_high": 0.065903,
+      "parallel_cost_usd": 0.01165467,
+      "repair_cost_usd": 0.0037234
+    },
+    {
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "n_tasks": 393,
+      "parallel_acc": 0.691237,
+      "repair_acc": 0.725191,
+      "diff_repair_minus_parallel": 0.033954,
+      "diff_ci_low": 0.004293,
+      "diff_ci_high": 0.065301,
+      "parallel_cost_usd": 0.00201842,
+      "repair_cost_usd": 0.00087199
+    },
+    {
+      "model_id": "lfm-3-1.7b",
+      "reasoning_effort": "high",
+      "n_tasks": 393,
+      "parallel_acc": 0.470738,
+      "repair_acc": 0.48855,
+      "diff_repair_minus_parallel": 0.017812,
+      "diff_ci_low": -0.009542,
+      "diff_ci_high": 0.046226,
+      "parallel_cost_usd": 0.014655,
+      "repair_cost_usd": 0.00631556
+    },
+    {
+      "model_id": "lfm-3-1.7b",
+      "reasoning_effort": "none",
+      "n_tasks": 393,
+      "parallel_acc": 0.396735,
+      "repair_acc": 0.427481,
+      "diff_repair_minus_parallel": 0.030746,
+      "diff_ci_low": 0.002963,
+      "diff_ci_high": 0.058524,
+      "parallel_cost_usd": 0.00980091,
+      "repair_cost_usd": 0.00507282
+    },
+    {
+      "model_id": "muse-ember-1.1-free",
+      "reasoning_effort": "low",
+      "n_tasks": 393,
+      "parallel_acc": 0.775048,
+      "repair_acc": 0.78626,
+      "diff_repair_minus_parallel": 0.011211,
+      "diff_ci_low": -0.013337,
+      "diff_ci_high": 0.035466,
+      "parallel_cost_usd": 0.00814868,
+      "repair_cost_usd": 0.0027906
+    },
+    {
+      "model_id": "muse-ember-1.1-free",
+      "reasoning_effort": "max",
+      "n_tasks": 379,
+      "parallel_acc": 0.809587,
+      "repair_acc": 0.831135,
+      "diff_repair_minus_parallel": 0.021548,
+      "diff_ci_low": -0.000885,
+      "diff_ci_high": 0.043536,
+      "parallel_cost_usd": 0.01603228,
+      "repair_cost_usd": 0.00518951
+    }
+  ]
+}

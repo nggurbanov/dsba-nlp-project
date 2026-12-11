@@ -1,0 +1,274 @@
+{
+  "repair": [
+    {
+      "n": 1,
+      "n_tasks": 393,
+      "selected_acc": 0.75827,
+      "oracle_acc": 0.75827,
+      "mean_turns_used": 1.0,
+      "mean_list_cost_usd": 0.00301541,
+      "vis_pass_rate": 0.829517,
+      "false_pass_rate": 0.099237,
+      "diff_vs_sol_ci_low": -0.111959,
+      "diff_vs_sol_ci_high": -0.045802
+    },
+    {
+      "n": 2,
+      "n_tasks": 393,
+      "selected_acc": 0.821883,
+      "oracle_acc": 0.824427,
+      "mean_turns_used": 1.17,
+      "mean_list_cost_usd": 0.00344994,
+      "vis_pass_rate": 0.951654,
+      "false_pass_rate": 0.137405,
+      "diff_vs_sol_ci_low": -0.045802,
+      "diff_vs_sol_ci_high": 0.015267
+    },
+    {
+      "n": 4,
+      "n_tasks": 393,
+      "selected_acc": 0.83715,
+      "oracle_acc": 0.839695,
+      "mean_turns_used": 1.247,
+      "mean_list_cost_usd": 0.0037234,
+      "vis_pass_rate": 0.979644,
+      "false_pass_rate": 0.147583,
+      "diff_vs_sol_ci_low": -0.030534,
+      "diff_vs_sol_ci_high": 0.030534
+    },
+    {
+      "n": 8,
+      "n_tasks": 393,
+      "selected_acc": 0.844784,
+      "oracle_acc": 0.844784,
+      "mean_turns_used": 1.31,
+      "mean_list_cost_usd": 0.00392936,
+      "vis_pass_rate": 0.987277,
+      "false_pass_rate": 0.147583,
+      "diff_vs_sol_ci_low": -0.025445,
+      "diff_vs_sol_ci_high": 0.038168
+    }
+  ],
+  "benchmarks": [
+    {
+      "scope": "bigcodebench_hard",
+      "n_tasks": 80,
+      "selected_acc": 0.6625,
+      "diff_vs_sol": 0.2,
+      "diff_vs_sol_ci_low": 0.1,
+      "diff_vs_sol_ci_high": 0.3,
+      "sol_acc": 0.4625,
+      "sol_cost_usd": 0.0150408
+    },
+    {
+      "scope": "contestforge_2026",
+      "n_tasks": 89,
+      "selected_acc": 0.932584,
+      "diff_vs_sol": -0.05618,
+      "diff_vs_sol_ci_low": -0.11236,
+      "diff_vs_sol_ci_high": 0.0,
+      "sol_acc": 0.988764,
+      "sol_cost_usd": 0.04917778
+    },
+    {
+      "scope": "evalplus",
+      "n_tasks": 80,
+      "selected_acc": 0.9125,
+      "diff_vs_sol": 0.0125,
+      "diff_vs_sol_ci_low": -0.025,
+      "diff_vs_sol_ci_high": 0.0625,
+      "sol_acc": 0.9,
+      "sol_cost_usd": 0.00331588
+    },
+    {
+      "scope": "livecodebench",
+      "n_tasks": 80,
+      "selected_acc": 0.85,
+      "diff_vs_sol": -0.1125,
+      "diff_vs_sol_ci_low": -0.1875,
+      "diff_vs_sol_ci_high": -0.05,
+      "sol_acc": 0.9625,
+      "sol_cost_usd": 0.0124195
+    },
+    {
+      "scope": "scicode_verified",
+      "n_tasks": 64,
+      "selected_acc": 0.859375,
+      "diff_vs_sol": 0.0,
+      "diff_vs_sol_ci_low": -0.078125,
+      "diff_vs_sol_ci_high": 0.078125,
+      "sol_acc": 0.859375,
+      "sol_cost_usd": 0.04057687
+    }
+  ],
+  "paired": [
+    {
+      "model_id": "gpt-6-luna",
+      "budget_n": 1,
+      "n_tasks": 393,
+      "parallel_acc": 0.765055,
+      "repair_acc": 0.75827,
+      "diff_repair_minus_parallel": -0.006785,
+      "diff_ci_low": -0.029686,
+      "diff_ci_high": 0.014952,
+      "p_value": 0.564218,
+      "parallel_cost_usd": 0.00291367,
+      "repair_cost_usd": 0.00301541,
+      "parallel_latency_s": 89.0763,
+      "repair_latency_s": 91.921,
+      "repair_mean_turns": 1.0
+    },
+    {
+      "model_id": "gpt-6-luna",
+      "budget_n": 2,
+      "n_tasks": 393,
+      "parallel_acc": 0.789062,
+      "repair_acc": 0.821883,
+      "diff_repair_minus_parallel": 0.032821,
+      "diff_ci_low": 0.009768,
+      "diff_ci_high": 0.055086,
+      "p_value": 0.004998,
+      "parallel_cost_usd": 0.00582733,
+      "repair_cost_usd": 0.00344994,
+      "parallel_latency_s": 102.9001,
+      "repair_latency_s": 107.5742,
+      "repair_mean_turns": 1.17
+    },
+    {
+      "model_id": "gpt-6-luna",
+      "budget_n": 4,
+      "n_tasks": 393,
+      "parallel_acc": 0.796886,
+      "repair_acc": 0.83715,
+      "diff_repair_minus_parallel": 0.040264,
+      "diff_ci_low": 0.014268,
+      "diff_ci_high": 0.065903,
+      "p_value": 0.001499,
+      "parallel_cost_usd": 0.01165467,
+      "repair_cost_usd": 0.0037234,
+      "parallel_latency_s": 115.6926,
+      "repair_latency_s": 116.8405,
+      "repair_mean_turns": 1.247
+    },
+    {
+      "model_id": "gpt-6-luna",
+      "budget_n": 8,
+      "n_tasks": 390,
+      "parallel_acc": 0.800372,
+      "repair_acc": 0.84359,
+      "diff_repair_minus_parallel": 0.043217,
+      "diff_ci_low": 0.018165,
+      "diff_ci_high": 0.068431,
+      "p_value": 0.0005,
+      "parallel_cost_usd": 0.02276007,
+      "repair_cost_usd": 0.00384963,
+      "parallel_latency_s": 123.8842,
+      "repair_latency_s": 119.477,
+      "repair_mean_turns": 1.31
+    },
+    {
+      "model_id": "muse-ember-1.1-free",
+      "budget_n": 1,
+      "n_tasks": 390,
+      "parallel_acc": 0.784188,
+      "repair_acc": 0.771795,
+      "diff_repair_minus_parallel": -0.012393,
+      "diff_ci_low": -0.031843,
+      "diff_ci_high": 0.005342,
+      "p_value": 0.212894,
+      "parallel_cost_usd": 0.00421764,
+      "repair_cost_usd": 0.00418617,
+      "parallel_latency_s": 37.0357,
+      "repair_latency_s": 36.3544,
+      "repair_mean_turns": 1.0
+    },
+    {
+      "model_id": "muse-ember-1.1-free",
+      "budget_n": 2,
+      "n_tasks": 390,
+      "parallel_acc": 0.801709,
+      "repair_acc": 0.807692,
+      "diff_repair_minus_parallel": 0.005983,
+      "diff_ci_low": -0.015604,
+      "diff_ci_high": 0.025214,
+      "p_value": 0.601699,
+      "parallel_cost_usd": 0.00843528,
+      "repair_cost_usd": 0.00484704,
+      "parallel_latency_s": 41.9545,
+      "repair_latency_s": 42.2073,
+      "repair_mean_turns": 1.136
+    },
+    {
+      "model_id": "muse-ember-1.1-free",
+      "budget_n": 4,
+      "n_tasks": 379,
+      "parallel_acc": 0.809587,
+      "repair_acc": 0.831135,
+      "diff_repair_minus_parallel": 0.021548,
+      "diff_ci_low": -0.000885,
+      "diff_ci_high": 0.043536,
+      "p_value": 0.055472,
+      "parallel_cost_usd": 0.01603228,
+      "repair_cost_usd": 0.00518951,
+      "parallel_latency_s": 44.3586,
+      "repair_latency_s": 45.0135,
+      "repair_mean_turns": 1.214
+    }
+  ],
+  "bandwidth": [
+    {
+      "bandwidth": "0",
+      "n_tasks": 89,
+      "selected_acc": 0.455056,
+      "oracle_acc": 0.842697
+    },
+    {
+      "bandwidth": "1",
+      "n_tasks": 89,
+      "selected_acc": 0.605364,
+      "oracle_acc": 0.842697
+    },
+    {
+      "bandwidth": "2",
+      "n_tasks": 89,
+      "selected_acc": 0.649304,
+      "oracle_acc": 0.842697
+    },
+    {
+      "bandwidth": "all",
+      "n_tasks": 89,
+      "selected_acc": 0.649304,
+      "oracle_acc": 0.842697
+    }
+  ],
+  "error_rates": [
+    {
+      "n": 1,
+      "n_tasks": 393,
+      "l1_runtime_error": 0.063613,
+      "l2_incorrect_logic": 0.145038,
+      "l2_misunderstanding_specification": 0.091603
+    },
+    {
+      "n": 2,
+      "n_tasks": 393,
+      "l1_runtime_error": 0.02799,
+      "l2_incorrect_logic": 0.089059,
+      "l2_misunderstanding_specification": 0.086514
+    },
+    {
+      "n": 4,
+      "n_tasks": 393,
+      "l1_runtime_error": 0.025445,
+      "l2_incorrect_logic": 0.089059,
+      "l2_misunderstanding_specification": 0.073791
+    },
+    {
+      "n": 8,
+      "n_tasks": 393,
+      "l1_runtime_error": 0.025445,
+      "l2_incorrect_logic": 0.089059,
+      "l2_misunderstanding_specification": 0.066158
+    }
+  ]
+}

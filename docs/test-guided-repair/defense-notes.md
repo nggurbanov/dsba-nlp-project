@@ -1,0 +1,15 @@
+# Closed-model defense notes
+
+**How does this project relate to previous work, and what did we test ourselves?**
+
+> CodeT showed how tests can help choose between programs, and EvalPlus showed how easily a short test suite can miss a bug. Prior work on self-repair also found that the benefit depends on the task and the cost of another call. We asked how to spend the next model call. Should Luna start over or see why its code failed? With up to eight attempts on 390 common tasks, repair solved 84.4% and independent sampling solved 80.0%. We then kept the candidate programs fixed and varied how many tests could guide selection. That let us measure the value of the tests separately from the value of generating more code. [Studies and experimental results](README.md)
+
+**What does “another attempt” mean for Luna?** During repair the runner sends the same model the conversation so far, including its previous answer, and appends the visible failure details. During independent sampling each attempt starts from the task prompt. The limit of eight was an experimental setting. A repair run could stop after its first visible pass. A separate offline hybrid experiment used Sol’s previously saved, independent answer for that same task when no cheaper candidate passed the visible tests. In the hybrid analysis Sol never had to debug Luna’s code. [Repair runner](../../ttc_study/runners/run_repair.py) · [Hybrid evaluator](../../ttc_study/analysis/evaluate_offline.py)
+
+**How many tasks actually needed another attempt?** Luna’s first answer passed the visible suite on 326/393 tasks. A second attempt was used on 67. Hidden-test accuracy for the selected answer increased from 298/393 to 323/393. If we count the first time *any* generated version passed the hidden checks, the counts were 298 on attempt one, 26 on attempt two, six on attempts three or four, and two on attempts five through eight. No version passed on the remaining 61 tasks. The handoff reports aggregates at caps of 1, 2, 4 and 8. Per-task repair logs would give an observed count for every individual turn.
+
+**Did Luna and Sol perform equally well?** They solved the same total at the four-attempt repair cap. The identities of those tasks may differ, and the paired interval allows about three points in either direction. At eight attempts, Luna solved 16 more BigCodeBench-Hard tasks than Sol and nine fewer LiveCodeBench tasks. [Benchmark breakdown](figures/benchmark-differences.png)
+
+**Did a lower API price mean lower compute?** The experiment measured token-based list-price cost. The weights and parameter counts of these closed models are undisclosed. The comparison therefore answers a pricing question for these models and settings. For LFM3-1.7B, the four-model report gives a token-based estimate of inference FLOPs.
+
+**What was your own contribution?** I wrote the introduction, connected our research questions to earlier work on code selection and self-repair, and documented how the experiments used visible and hidden tests. I used the team’s saved results to compare accuracy and cost and prepared the figures for this section.
