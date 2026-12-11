@@ -17,6 +17,8 @@ A controlled empirical study comparing **small coding models + Test-Time Compute
 
 ---
 
+Read the [introduction, related work and experimental design](docs/test-guided-repair/README.md) for the comparison of Sol, Luna, Ember and LFM3-1.7B across eight benchmarks. The section includes the benchmark figure, the paired repair results and the code to reproduce them.
+
 ## Model Roster (`configs/models.yaml`)
 
 | Model ID | Class | Active / Total Params | Pricing ($/1M in / out) | Benchmark Scope |
