@@ -12,6 +12,8 @@ It works only on aggregated results (one row per model × benchmark × method ×
 | `insights.py` | Re-checks the headline numbers and draws Figures 1 and 3 (`fig_rq1_by_benchmark.png`, `fig_consensus_simpson.png`) plus `fig_benchmark_spread.png`; writes `figures/insights.json`. |
 | `rounds/round_1.py` … `round_22.py` | One script per analysis round (each prints its own numbers). `common.py` is the shared loader. |
 | `rounds/fig_think_vs_repair.py` | Figure 2: reasoning vs. self-repair gain per benchmark. |
+| `rounds_lfm/round_1.py` … `round_5.py` | Rounds on `data/pack_lfm` comparing Luna, Ember and LFM side by side: gap to Sol, false passes, think vs. repair, repair vs. parallel, cascades. Shared loader in `rounds_lfm/common.py` (override data with `PACK_LFM` / `PACK_V1`). |
+| `FINDINGS_LFM.md` | Ranked findings from those rounds, with the script behind each number. |
 | `lfm_numbers.py` | Numbers for the 1.7B model used in Table 1 and Section 4.3. |
 | `FINDINGS.md` | Ranked findings with the script behind each number, plus dropped claims and open questions. |
 | `figures/` | Output figures. |
@@ -24,6 +26,7 @@ cd analysis_part2
 python3 insights.py
 python3 lfm_numbers.py
 cd rounds && python3 round_14.py   # any round
+cd ../rounds_lfm && python3 round_1.py
 ```
 
 All scripts read `data/` by default. To point the rounds at another copy of the data, set `PACK=/path/to/pack_v1`.
