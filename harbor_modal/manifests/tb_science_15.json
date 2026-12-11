@@ -1,0 +1,312 @@
+[
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "causal-radar-nowcasting",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/earth-sciences/atmospheric-sciences/causal-radar-nowcasting",
+    "rel_path": "tasks/earth-sciences/atmospheric-sciences/causal-radar-nowcasting",
+    "domain": "earth-sciences",
+    "field": "atmospheric-sciences",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/nowcast.py"
+    ],
+    "verifier_collect": [],
+    "df_lines": 8,
+    "tdf_lines": 9,
+    "from_image": "FROM python:3.11-slim-bookworm"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "iod-mode-separation",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/earth-sciences/atmospheric-sciences/iod-mode-separation",
+    "rel_path": "tasks/earth-sciences/atmospheric-sciences/iod-mode-separation",
+    "domain": "earth-sciences",
+    "field": "atmospheric-sciences",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/results/iod_report.json",
+      "/app/results/iod_components.csv"
+    ],
+    "verifier_collect": [],
+    "df_lines": 18,
+    "tdf_lines": 19,
+    "from_image": "FROM python:3.12-slim-bookworm"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "sparse-network-assimilation",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/earth-sciences/atmospheric-sciences/sparse-network-assimilation",
+    "rel_path": "tasks/earth-sciences/atmospheric-sciences/sparse-network-assimilation",
+    "domain": "earth-sciences",
+    "field": "atmospheric-sciences",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/result.npz"
+    ],
+    "verifier_collect": [],
+    "df_lines": 8,
+    "tdf_lines": 8,
+    "from_image": "FROM python:3.13-slim-bookworm"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "guided-wave-localization",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/engineering-sciences/mechanical-engineering/guided-wave-localization",
+    "rel_path": "tasks/engineering-sciences/mechanical-engineering/guided-wave-localization",
+    "domain": "engineering-sciences",
+    "field": "mechanical-engineering",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/solution.py"
+    ],
+    "verifier_collect": [],
+    "df_lines": 18,
+    "tdf_lines": 25,
+    "from_image": "FROM python:3.12-slim-bookworm"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "reactor-safety-control",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/engineering-sciences/chemical-engineering/reactor-safety-control",
+    "rel_path": "tasks/engineering-sciences/chemical-engineering/reactor-safety-control",
+    "domain": "engineering-sciences",
+    "field": "chemical-engineering",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/submission"
+    ],
+    "verifier_collect": [],
+    "df_lines": 9,
+    "tdf_lines": 9,
+    "from_image": "FROM python:3.12-slim@sha256:229a2c5bfa27522db7815ea81f9bed70af17ccb9de9fc7ad142b1877b5830d36"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "virtual-baseline-localization",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/engineering-sciences/mechanical-engineering/virtual-baseline-localization",
+    "rel_path": "tasks/engineering-sciences/mechanical-engineering/virtual-baseline-localization",
+    "domain": "engineering-sciences",
+    "field": "mechanical-engineering",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/solution.py"
+    ],
+    "verifier_collect": [],
+    "df_lines": 17,
+    "tdf_lines": 22,
+    "from_image": "FROM python:3.12-slim-bookworm@sha256:a116514e19457bcb7af7efe9c3dd0b9b71e85b317694e7882a1c52aa15a78134"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "ambient-rna-correction",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/life-sciences/biology/ambient-rna-correction",
+    "rel_path": "tasks/life-sciences/biology/ambient-rna-correction",
+    "domain": "life-sciences",
+    "field": "biology",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/root/results/corrected_matrix.mtx",
+      "/root/results/corrected_genes.tsv",
+      "/root/results/corrected_barcodes.tsv",
+      "/root/results/contamination_per_cell.csv"
+    ],
+    "verifier_collect": [],
+    "df_lines": 11,
+    "tdf_lines": 10,
+    "from_image": "FROM python:3.11-slim@sha256:db3ff2e1800a8581e2c48a27c3995339d47bdf046da21c7627accd3d51053a93"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "clinical-metadata-recovery",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/life-sciences/medicine/clinical-metadata-recovery",
+    "rel_path": "tasks/life-sciences/medicine/clinical-metadata-recovery",
+    "domain": "life-sciences",
+    "field": "medicine",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/root/results/recovered_metadata.tsv"
+    ],
+    "verifier_collect": [],
+    "df_lines": 11,
+    "tdf_lines": 11,
+    "from_image": "FROM python:3.11.15-slim@sha256:db3ff2e1800a8581e2c48a27c3995339d47bdf046da21c7627accd3d51053a93"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "mri-harmonization",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/life-sciences/neuroscience/mri-harmonization",
+    "rel_path": "tasks/life-sciences/neuroscience/mri-harmonization",
+    "domain": "life-sciences",
+    "field": "neuroscience",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/submission/harmonization_model.json"
+    ],
+    "verifier_collect": [],
+    "df_lines": 16,
+    "tdf_lines": 9,
+    "from_image": "FROM python:3.11-slim"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "certified-sparse-regression",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/mathematical-sciences/operations-research/certified-sparse-regression",
+    "rel_path": "tasks/mathematical-sciences/operations-research/certified-sparse-regression",
+    "domain": "mathematical-sciences",
+    "field": "operations-research",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/results.json"
+    ],
+    "verifier_collect": [],
+    "df_lines": 23,
+    "tdf_lines": 24,
+    "from_image": "FROM python:3.11.9-slim@sha256:8fb099199b9f2d70342674bd9dbccd3ed03a258f26bbd1d556822c6dfc60c317"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "koopman-mfg-id",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/mathematical-sciences/applied-mathematics/koopman-mfg-id",
+    "rel_path": "tasks/mathematical-sciences/applied-mathematics/koopman-mfg-id",
+    "domain": "mathematical-sciences",
+    "field": "applied-mathematics",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/root/results"
+    ],
+    "verifier_collect": [],
+    "df_lines": 10,
+    "tdf_lines": 14,
+    "from_image": "FROM python:3.12-slim"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "traffic-flux-inversion",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/mathematical-sciences/applied-mathematics/traffic-flux-inversion",
+    "rel_path": "tasks/mathematical-sciences/applied-mathematics/traffic-flux-inversion",
+    "domain": "mathematical-sciences",
+    "field": "applied-mathematics",
+    "cpus": 2,
+    "memory_mb": 2048,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/traffic_solver.py"
+    ],
+    "verifier_collect": [],
+    "df_lines": 10,
+    "tdf_lines": 14,
+    "from_image": "FROM python:3.12-slim"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "exafs-shell-recovery",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/physical-sciences/materials-science/exafs-shell-recovery",
+    "rel_path": "tasks/physical-sciences/materials-science/exafs-shell-recovery",
+    "domain": "physical-sciences",
+    "field": "materials-science",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/workspace/output/exafs_model.csv",
+      "/workspace/output/series.json"
+    ],
+    "verifier_collect": [],
+    "df_lines": 16,
+    "tdf_lines": 8,
+    "from_image": "FROM python:3.11-slim"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "pde-discovery",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/physical-sciences/physics/pde-discovery",
+    "rel_path": "tasks/physical-sciences/physics/pde-discovery",
+    "domain": "physical-sciences",
+    "field": "physics",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/app/pde_result.json"
+    ],
+    "verifier_collect": [],
+    "df_lines": 16,
+    "tdf_lines": 16,
+    "from_image": "FROM python:3.12-slim"
+  },
+  {
+    "benchmark": "terminal_bench_science",
+    "tier": 3,
+    "task_id": "spin-glass-groundstate",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/terminal_bench_science/tasks/physical-sciences/physics/spin-glass-groundstate",
+    "rel_path": "tasks/physical-sciences/physics/spin-glass-groundstate",
+    "domain": "physical-sciences",
+    "field": "physics",
+    "cpus": 2,
+    "memory_mb": 4096,
+    "network_mode": "default",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/root/artifacts/spins_0.txt",
+      "/root/artifacts/spins_1.txt",
+      "/root/artifacts/spins_2.txt",
+      "/root/artifacts/spins_3.txt",
+      "/root/artifacts/spins_4.txt",
+      "/root/artifacts/spins_5.txt"
+    ],
+    "verifier_collect": [],
+    "df_lines": 17,
+    "tdf_lines": 11,
+    "from_image": "FROM python:3.11-slim"
+  }
+]

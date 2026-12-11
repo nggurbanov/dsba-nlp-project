@@ -1,0 +1,230 @@
+# Locked 9-model roster for the Test-Time Compute Coding Study
+# Matches ModelSpec in ttc_study/schemas.py and EXPERIMENT_SPEC.md (Spec v1.0)
+
+providers:
+  redivo:
+    base_url: "https://ai.redivo.ru/v1"
+    env_key: "REDIVO_AI_API_KEY"
+    auth_json_key: "redivo-ai"
+    default_concurrency: 16
+  opencode_go:
+    base_url: "https://opencode.ai/inference/go/openai/v1"
+    env_key: "OPENCODE_GO_API_KEY"
+    auth_json_key: "opencode-go"
+    default_concurrency: 4
+    redivo_route_prefix: "opencode-go/"
+  openrouter:
+    base_url: "https://openrouter.ai/api/v1"
+    env_key: "OPENROUTER_API_KEY"
+    auth_json_key: "openrouter"
+    default_concurrency: 8
+
+models:
+  # ---------------------------------------------------------------------------
+  # Stage 1 — Redivo AI ($0 out-of-pocket calibration & primary anchor)
+  # ---------------------------------------------------------------------------
+  - id: "gpt-6-luna"
+    provider: "redivo"
+    api_model: "gpt-6-luna"
+    stage: 1
+    weight_class: "closed_small"
+    total_params_b: null
+    active_params_b: null
+    active_params_prefill_b: null
+    list_in_per_m: 0.10
+    list_out_per_m: 0.50
+    list_cache_per_m: 0.01
+    promo_free: false
+    is_large_ref: false
+    min_effort: "none"
+    max_effort: "max"
+    effort_style: "openai"
+    actual_paid_openrouter: false
+    fallback_api_model: null
+    notes: "Stage 1 closed small model on Redivo AI ($0 out-of-pocket). AA-II v5: 27.9."
+
+  - id: "gpt-6.2-sol"
+    provider: "redivo"
+    api_model: "gpt-6.2-sol"
+    stage: 1
+    weight_class: "closed_large"
+    total_params_b: null
+    active_params_b: null
+    active_params_prefill_b: null
+    list_in_per_m: 2.00
+    list_out_per_m: 10.00
+    list_cache_per_m: 0.10
+    promo_free: false
+    is_large_ref: true
+    min_effort: "xhigh"
+    max_effort: "xhigh"
+    effort_style: "openai"
+    actual_paid_openrouter: false
+    fallback_api_model: null
+    notes: "Stage 1 closed large reference model (N=1, T=0, xhigh) and Layer-2 error judge on Redivo AI ($0 out-of-pocket). AA-II v5: 57.3."
+
+  # ---------------------------------------------------------------------------
+  # Stage 2 — OpenCode Go (via Redivo AI proxy) & OpenRouter :free ($0 rollout)
+  # ---------------------------------------------------------------------------
+  - id: "muse-ember-1.1-free"
+    provider: "redivo"
+    api_model: "opencode-go/muse-ember-1.1-free"
+    stage: 2
+    weight_class: "closed_small"
+    total_params_b: null
+    active_params_b: null
+    active_params_prefill_b: null
+    list_in_per_m: 0.10
+    list_out_per_m: 0.50
+    list_cache_per_m: null
+    promo_free: true
+    is_large_ref: false
+    min_effort: "low"
+    max_effort: "max"
+    effort_style: "openai"
+    actual_paid_openrouter: false
+    fallback_api_model: null
+    notes: "Stage 2 Meta closed small model via Redivo AI -> OpenCode Go upstream (promo-free; imputed list price at meta/muse-ember paid tier). AA-II v5: 40.8."
+
+  - id: "hy4-flash"
+    provider: "redivo"
+    api_model: "opencode-go/hy4-flash"
+    stage: 2
+    weight_class: "open_moe"
+    total_params_b: 220.3
+    active_params_b: 12.0
+    active_params_prefill_b: null
+    list_in_per_m: 0.07
+    list_out_per_m: 0.281
+    list_cache_per_m: 0.003
+    promo_free: false
+    is_large_ref: false
+    min_effort: "none"
+    max_effort: "high"
+    effort_style: "openai"
+    actual_paid_openrouter: false
+    fallback_api_model: null
+    notes: "Stage 2 open MoE (220.3B total / 12.0B active) via Redivo AI -> OpenCode Go upstream ($100 Go allowance). AA-II v5: 24.3."
+
+  - id: "deepseek-v4.1-flash"
+    provider: "redivo"
+    api_model: "opencode-go/deepseek-v4.1-flash"
+    stage: 2
+    weight_class: "open_ced_moe"
+    total_params_b: 748.0
+    active_params_b: 16.0
+    active_params_prefill_b: 8.0
+    list_in_per_m: 0.15
+    list_out_per_m: 0.60
+    list_cache_per_m: 0.003
+    promo_free: false
+    is_large_ref: false
+    min_effort: "low"
+    max_effort: "max"
+    effort_style: "openai"
+    actual_paid_openrouter: false
+    fallback_api_model: null
+    notes: "Stage 2 open CED-MoE (748B total / 8B prefill active, 16B decode active) via Redivo AI -> OpenCode Go upstream ($100 Go allowance). AA-II v5: 32.4."
+
+  - id: "flint-v1.1"
+    provider: "openrouter"
+    api_model: "recursive/flint-v1.1:free"
+    stage: 2
+    weight_class: "open_moe"
+    total_params_b: 39.8
+    active_params_b: 2.5
+    active_params_prefill_b: null
+    list_in_per_m: 0.03
+    list_out_per_m: 0.15
+    list_cache_per_m: null
+    promo_free: true
+    is_large_ref: false
+    min_effort: "low"
+    max_effort: "high"
+    effort_style: "openrouter_reasoning"
+    actual_paid_openrouter: false
+    fallback_api_model: null
+    notes: "Stage 2 open MoE (39.8B total / 2.5B active) on OpenRouter :free (imputed 3B-active MoE list price)."
+
+  - id: "nemotron-3-nano-30b-a3b"
+    provider: "openrouter"
+    api_model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    stage: 2
+    weight_class: "open_moe"
+    total_params_b: 30.0
+    active_params_b: 3.0
+    active_params_prefill_b: null
+    list_in_per_m: 0.03
+    list_out_per_m: 0.15
+    list_cache_per_m: null
+    promo_free: true
+    is_large_ref: false
+    min_effort: "low"
+    max_effort: "high"
+    effort_style: "openrouter_reasoning"
+    actual_paid_openrouter: false
+    fallback_api_model: null
+    notes: "Stage 2 NVIDIA open MoE (30B total / 3B active) on OpenRouter :free (imputed 3B-active MoE list price; replaces weekly-capped OpenCode Go MoEs)."
+
+  - id: "lfm-3-1.7b"
+    provider: "local_mlx"
+    api_model: "LiquidAI/LFM3-1.7B-MLX-8bit"
+    stage: 2
+    weight_class: "compact_edge"
+    total_params_b: 1.7
+    active_params_b: 1.7
+    active_params_prefill_b: null
+    list_in_per_m: 0.08
+    list_out_per_m: 0.20
+    list_cache_per_m: null
+    promo_free: false
+    is_large_ref: false
+    min_effort: "none"
+    max_effort: "high"
+    effort_style: "mlx_thinking"
+    actual_paid_openrouter: false
+    fallback_api_model: null
+    notes: "Stage 2 compact edge model (1.7B dense) served locally on Apple M4 Metal via mlx-lm (LiquidAI/LFM3-1.7B-MLX-8bit, $0 local compute; public Liquid API list price $0.08/$0.20 used for Dollar Pareto)."
+
+  # ---------------------------------------------------------------------------
+  # Stage 3 — OpenRouter Paid (gated on Stage 1 projection + hard $ cap)
+  # ---------------------------------------------------------------------------
+  - id: "qwen4-35b-a3b"
+    provider: "openrouter"
+    api_model: "qwen/qwen4-35b-a3b"
+    stage: 3
+    weight_class: "open_moe"
+    total_params_b: 35.0
+    active_params_b: 3.0
+    active_params_prefill_b: null
+    list_in_per_m: 0.024
+    list_out_per_m: 0.144
+    list_cache_per_m: null
+    promo_free: false
+    is_large_ref: false
+    min_effort: "low"
+    max_effort: "high"
+    effort_style: "openrouter_reasoning"
+    actual_paid_openrouter: true
+    fallback_api_model: null
+    notes: "Stage 3 open MoE (35B total / 3B active) paid on OpenRouter. AA-II v5: 24.7."
+
+  - id: "inkling-2-mini"
+    provider: "openrouter"
+    api_model: "thinkingmachines/inkling-2-mini:tee"
+    stage: 3
+    weight_class: "open_looped_moe"
+    total_params_b: 26.4
+    active_params_b: 3.4
+    active_params_prefill_b: null
+    list_in_per_m: 0.024
+    list_out_per_m: 0.097
+    list_cache_per_m: null
+    promo_free: false
+    is_large_ref: false
+    min_effort: "low"
+    max_effort: "high"
+    effort_style: "openrouter_reasoning"
+    actual_paid_openrouter: true
+    fallback_api_model: null
+    notes: "Stage 3 open looped MoE (26.4B total / 3.4B active) paid on OpenRouter (:tee primary $0.024/$0.097, no paid fallback to standard $0.060/$0.240). AA-II v5: 20.1."

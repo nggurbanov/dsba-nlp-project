@@ -1,0 +1,45 @@
+# Secrets & local credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+.modal_vllm_key
+.modal.toml
+*.key
+*.pem
+
+# Virtual environments & caches
+.venv/
+.venv_mlx/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Raw experiment trajectories, local caches, logs & spend trackers (too large / machine-local)
+data/runs/
+data/runs_*/
+data/selectors/
+data/selectors_*/
+data/cache/
+data/logs/
+data/spend_tracker*.json
+data/spend_tracker*.lock
+data/analysis_*/
+data/analysis/error_labels.jsonl
+data/analysis/error_labels_*.jsonl
+
+# Downloaded Docker benchmark datasets & scratch Modal artifacts
+harbor_modal/datasets/
+harbor_modal/smoke_runs/
+harbor_modal/smoke_runs_v2/
+harbor_modal/active_jobs/
+harbor_modal/modal_spend.json
+harbor_docker/datasets/
+harbor_docker/logs/
+
+# Temporary teammate handoff archives
+handoff_pack_*/
+*.zip
+*.tar.gz

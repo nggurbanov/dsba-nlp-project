@@ -1,0 +1,502 @@
+[
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "abs-module-cache-flags",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/abs-module-cache-flags",
+    "language": "go",
+    "category": "enhancement",
+    "repository_url": "https://github.com/abs-lang/abs",
+    "display_title": "Harden module loading, cache introspection, and script flags",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary cb1b3b671d0ee9fa9da9f7b02f86967953ffd10a HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "arcane-drift-detection-baselines",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/arcane-drift-detection-baselines",
+    "language": "go",
+    "category": "feature_request",
+    "repository_url": "https://github.com/getarcaneapp/arcane.git",
+    "display_title": "Add drift detection and compliance baselines",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary b6c6e372d3e7a60790873da59d0ae15ab822473f HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "kgateway-consistent-hash-policy",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/kgateway-consistent-hash-policy",
+    "language": "go",
+    "category": "feature_request",
+    "repository_url": "https://github.com/kgateway-dev/kgateway",
+    "display_title": "Add consistent hash policy support to TrafficPolicy",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "opa-template-string-reconstruction",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/opa-template-string-reconstruction",
+    "language": "go",
+    "category": "bugfix",
+    "repository_url": "https://github.com/open-policy-agent/opa",
+    "display_title": "Reconstruct template strings in partial evaluation output",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "prometheus-typed-label-sorting",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/prometheus-typed-label-sorting",
+    "language": "go",
+    "category": "bugfix",
+    "repository_url": "https://github.com/prometheus/prometheus",
+    "display_title": "Fix PromQL label sorting across typed and untyped values",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary 8b25b26a7653d9c7444f217a7f2ae9b327bda921 HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "tengo-callable-instance-isolation",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/tengo-callable-instance-isolation",
+    "language": "go",
+    "category": "bugfix",
+    "repository_url": "https://github.com/d5/tengo",
+    "display_title": "Fix isolated Go-side calls for Tengo callables and closures",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "katex-multicolumn-array-spans",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/katex-multicolumn-array-spans",
+    "language": "javascript",
+    "category": "feature_request",
+    "repository_url": "https://github.com/KaTeX/KaTeX",
+    "display_title": "Add `\\multicolumn` column spans to array-like environments",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "yjs-map-conflict-detection",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/yjs-map-conflict-detection",
+    "language": "javascript",
+    "category": "feature_request",
+    "repository_url": "https://github.com/yjs/yjs",
+    "display_title": "Add deterministic map conflict detection to Y.Map writes",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary 7795050a749bd1111cbbdd9d0219b27226a8e710 HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "aiomonitor-task-snapshots-diff",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/aiomonitor-task-snapshots-diff",
+    "language": "python",
+    "category": "feature_request",
+    "repository_url": "https://github.com/aio-libs/aiomonitor",
+    "display_title": "Add task snapshots, inspection, and diffing to aiomonitor",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary b73fea2e0682803bda7531c93cd1dfb360839175 HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "bandit-interprocedural-taint-checks",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/bandit-interprocedural-taint-checks",
+    "language": "python",
+    "category": "feature_request",
+    "repository_url": "https://github.com/PyCQA/bandit.git",
+    "display_title": "Add interprocedural taint checks for Bandit injection sinks",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "dateutil-rfc5545-timezone-interop",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/dateutil-rfc5545-timezone-interop",
+    "language": "python",
+    "category": "enhancement",
+    "repository_url": "https://github.com/dateutil/dateutil",
+    "display_title": "Add RFC 5545 timezone interoperability to dateutil recurrence parsing",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary $(git rev-list --max-parents=0 HEAD) HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "numba-stencil-boundary-modes",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/numba-stencil-boundary-modes",
+    "language": "python",
+    "category": "feature_request",
+    "repository_url": "https://github.com/numba/numba",
+    "display_title": "Add boundary modes to `@stencil`",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "pwntools-tube-multiplexing",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/pwntools-tube-multiplexing",
+    "language": "python",
+    "category": "feature_request",
+    "repository_url": "https://github.com/Gallopsled/pwntools",
+    "display_title": "Add tube multiplexing to pwntools",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "vulture-persistent-analysis-cache",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/vulture-persistent-analysis-cache",
+    "language": "python",
+    "category": "feature_request",
+    "repository_url": "https://github.com/jendrikseipp/vulture",
+    "display_title": "Add a persistent analysis cache to Vulture",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary 1eb212f0a0707ad6f4c720bb2010c2b7517cf0f9 HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "wasmi-trap-coredumps",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/wasmi-trap-coredumps",
+    "language": "rust",
+    "category": "feature_request",
+    "repository_url": "https://github.com/wasmi-labs/wasmi",
+    "display_title": "Add trap coredump generation to wasmi",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary e1f76e285b9ad68a952b7cf5297bbb7ab91e6028 HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "ink-grid-box-layout",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/ink-grid-box-layout",
+    "language": "typescript",
+    "category": "feature_request",
+    "repository_url": "https://github.com/vadimdemedes/ink",
+    "display_title": "Add CSS Grid layout to the Box component",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary 0cea59169ef0f3f83e4aa7fbedbff9d165646472 HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "koota-query-predicates",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/koota-query-predicates",
+    "language": "typescript",
+    "category": "feature_request",
+    "repository_url": "https://github.com/pmndrs/koota",
+    "display_title": "Add value-based query predicates to Koota",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "kysely-window-grouping-helpers",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/kysely-window-grouping-helpers",
+    "language": "typescript",
+    "category": "feature_request",
+    "repository_url": "https://github.com/kysely-org/kysely",
+    "display_title": "Add grouping-set and window-frame SQL helpers",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git add -A && git diff --cached --binary $(git rev-list --max-parents=0 HEAD) > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "obsidian-linter-scoped-ignore-markers",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/obsidian-linter-scoped-ignore-markers",
+    "language": "typescript",
+    "category": "feature_request",
+    "repository_url": "https://github.com/platers/obsidian-linter",
+    "display_title": "Add scoped per-rule ignore markers to Obsidian Linter",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary 6393b3ab32a2ace1fc24d4b0f5e0f13a179c874f HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  },
+  {
+    "benchmark": "maxxbench",
+    "tier": 4,
+    "task_id": "quill-shared-toolbar-focus",
+    "task_dir": "/Users/tyrell/Projects/hse/ttc-coding-study/harbor_modal/datasets/maxxbench/tasks/quill-shared-toolbar-focus",
+    "language": "typescript",
+    "category": "feature_request",
+    "repository_url": "https://github.com/slab/quill",
+    "display_title": "Reuse one toolbar across multiple Quill editors",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "network_mode": "no-network",
+    "verifier_mode": "separate",
+    "artifacts": [
+      "/logs/artifacts/model.patch"
+    ],
+    "verifier_collect": [
+      {
+        "command": "cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary 539cbffd0a13b18e9c65eb84dd35e6596e403158 HEAD > /logs/artifacts/model.patch",
+        "timeout_sec": 300.0
+      }
+    ],
+    "uses_mars_base": true,
+    "from_image": "FROM public.ecr.aws/x8v8d7g8/mars-base:latest@sha256:91db850db926024eed328c4bf519d54986bc10aad75302cbb074f8e9d79b4c46"
+  }
+]
