@@ -207,6 +207,7 @@ async def run_selectors_pipeline(
         "output_files": [],
     }
 
+    all_coros = []
     for (bname, gen_model_id, gen_effort), task_map in sorted(pools.items()):
         for v_tok in verifier_tokens:
             v_tok = v_tok.strip()
@@ -429,9 +430,11 @@ async def run_selectors_pipeline(
                     append_jsonl(_rer_path, rrec)
                     stats["rerank_completed"] += 1
 
-            await asyncio.gather(*(_process_task(tid, cs) for tid, cs in sorted(task_map.items())))
-            if budget_event.is_set():
-                return stats
+            for tid, cs in sorted(task_map.items()):
+                all_coros.append(_process_task(tid, cs))
+
+    if all_coros:
+        await asyncio.gather(*all_coros)
 
     return stats
 

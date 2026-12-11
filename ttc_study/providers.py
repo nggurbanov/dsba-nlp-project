@@ -45,7 +45,7 @@ DEFAULT_CONCURRENCY_LIMITS: Dict[str, int] = {
     "redivo": 48,
     "opencode_go": 12,
     "openrouter": 64,
-    "darkbloom": 64,
+    "darkbloom": 96,
     "local_mlx": 8,
     "local_llama": 12,
     "modal_vllm": 128,
@@ -1007,7 +1007,7 @@ class ProviderClient:
                                 wall_cap_s = (
                                     3600.0
                                     if provider_used in ("local_mlx", "local_llama", "modal_vllm")
-                                    else (480.0 if provider_used in ("openrouter", "darkbloom") else min(self.timeout_s, 720.0))
+                                    else (300.0 if provider_used in ("openrouter", "darkbloom") else min(self.timeout_s, 720.0))
                                 )
                                 idle_cap_s = (
                                     180.0

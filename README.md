@@ -17,7 +17,7 @@ A controlled empirical study comparing **small coding models + Test-Time Compute
 
 ---
 
-Read the [introduction, related work and experimental design](docs/test-guided-repair/README.md) for the comparison of Sol, Luna, Ember and LFM3-1.7B across eight benchmarks. The section includes the benchmark figure, the paired repair results and the code to reproduce them.
+Read the [introduction, related work and experimental design](docs/test-guided-repair/README.md) (Amir) and the [Part 2 results, discussion and error analysis](analysis_part2/README.md) (Pavel) for the full team write-up and reproduction scripts.
 
 ## Model Roster (`configs/models.yaml`)
 
@@ -39,13 +39,13 @@ Read the [introduction, related work and experimental design](docs/test-guided-r
 | Tier | Benchmark | Tasks | Execution Mode | Primary Metric |
 |---|---|---:|---|---|
 | **Tier 0** | EvalPlus (HumanEval+ / MBPP+) | 80 | Single-turn Python sandbox | Hidden unit tests |
-| **Tier 1** | BigCodeBench-Hard | 80 | Single-turn Python sandbox | Hidden library tests |
-| **Tier 2** | LiveCodeBench | 80 | Single-turn stdin/stdout | Hidden competitive tests |
+| **Tier 1** | LiveCodeBench | 80 | Single-turn stdin/stdout | Hidden competitive tests |
+| **Tier 1** | ContestForge-2026 | 89 | Single-turn algorithmic | Hidden stress tests |
+| **Tier 2** | BigCodeBench-Hard | 80 | Single-turn Python sandbox | Hidden library tests |
 | **Tier 2** | SciCode-Verified | 64 | Single-turn NumPy/SciPy HDF5 | Hidden scientific tests |
-| **Tier 3** | ContestForge-2026 | 89 | Single-turn algorithmic | Hidden stress tests |
+| **Tier 3** | Terminal-Bench 3 | 15 | Multi-turn Docker agent | Network-isolated verifier |
+| **Tier 3** | Terminal-Bench Science | 15 | Multi-turn Docker agent | Network-isolated verifier |
 | **Tier 4** | MaxxBench | 20 | Multi-turn Docker agent | Network-isolated verifier |
-| **Tier 4** | Terminal-Bench 3 | 15 | Multi-turn Docker agent | Network-isolated verifier |
-| **Tier 4** | Terminal-Bench Science | 15 | Multi-turn Docker agent | Network-isolated verifier |
 
 Total curated benchmark cohort: **443 tasks** (**393 single-turn** + **50 multi-file Docker**). All error-survival and head-to-head statistics are computed on **strictly matched task cohorts** (`scope=single_turn` vs. `scope=docker`).
 
@@ -133,11 +133,44 @@ python harbor_docker/run_docker_eval.py \
 ```bash
 python -m ttc_study.analysis.evaluate_offline --runs-dir data/runs --selectors-dir data/selectors --out-dir data/analysis --bootstrap 2000
 python -m ttc_study.analysis.label_errors --runs-dir data/runs --selectors-dir data/selectors --out-dir data/analysis --bootstrap 2000
-python -m ttc_study.analysis.make_figures --analysis-dir data/analysis --out-dir figures
+python -m ttc_study.analysis.make_figures --summary-json data/analysis/summary.json --error-analysis-json data/analysis/error_analysis.json --out-dir figures
 ```
 
 ---
 
-## Status
+## Key Final Results (`B = 2,000` Paired Bootstrap, `28,270` Evaluated Attempts)
 
-Code, configs, experimental protocol, and test suite are finalized. Final 6-model aggregated tables (`data/analysis/`) and publication figures (`figures/`) are added as soon as the final open-weight verification runs complete.
+All cross-model comparisons use **strictly matched task cohorts** (`393` single-turn tasks, `240` Core-3 open-weight tasks, and `443` all-8 tasks). Full tables live in [data/analysis/](data/analysis/) and publication figures in [figures/](figures/).
+
+### 1. Single-Turn Suite (Strictly Matched 393 Tasks)
+
+| Model | Class / Active Params | Mode | Pass@1 | Par@4 (Oracle@4) | Repair@4 (K=8) | List Cost / Task |
+|---|---|---|---:|---:|---:|---:|
+| `gpt-6.2-sol` | Frontier Ref | `xhigh` | **83.7%** | — | — | `$0.02401` |
+| `gpt-6-luna` | Closed Small | `max` | 76.5% | 79.7% (84.1%) | **83.7%** (**84.4%**) | `$0.00385` *(K=8, 6.2× cheaper)* |
+| `muse-ember-1.1-free` | Closed Small *(imputed)* | `max` | 78.2% | 81.0% (84.4%) | **83.1%** *(379)* | `$0.00519` *(K=4, 4.6× cheaper)* |
+| `inkling-2-mini` | Open Looped MoE (**3.4B act**) | `low` | **57.8%** | **64.8%** (**70.5%**) | — | `$0.00191` *(12.6× cheaper)* |
+| `inkling-2-mini` | Open Looped MoE (**3.4B act**) | `high` | 48.7% | 56.7% (59.5%) | **58.8%** | `$0.00077` *(K=4)* |
+| `lfm-3-1.7b` | Open Dense FP8 (**1.7B**) | `high` | 42.9% | 47.1% (55.2%) | **48.9%** (**49.9%**) | `$0.00833` *(K=8)* |
+| `lfm-3-1.7b` | Open Dense FP8 (**1.7B**) | `none` | 32.2% | 39.7% (45.8%) | **42.7%** *(p=0.037 vs Par)* | `$0.00507` *(K=4)* |
+
+### 2. Core-3 Open-Weight Active-FLOPs Pareto (Strictly Matched 240 Tasks: EvalPlus + BCB-Hard + LCB)
+
+| Model | Active / Total | Effort | Pass@1 | Par@4 | Oracle@4 | List Cost (Par@4) | Active FLOPs (Par@4) |
+|---|---|---|---:|---:|---:|---:|---:|
+| `lfm-3-1.7b` | 1.7B / 1.7B | `high` | 55.2% | 58.7% | 67.5% | `$0.00938` | `1.63e14` |
+| `qwen4-35b-a3b` | 3.0B / 35.0B | `low` | 65.1% | **73.3%** | **77.5%** | `$0.00334` | `1.47e14` |
+| `inkling-2-mini` | 3.4B / 26.4B | `low` | **70.0%** | **73.3%** | **78.8%** | `$0.00164` | **`1.25e14`** |
+| `gpt-6.2-sol` | Large Frontier | `xhigh` | **77.5%** | — | — | `$0.01026` | — |
+
+### 3. Headline Takeaways
+- **Parity on T0–T1, Cliff on T4:** On `EvalPlus`, `LFM3-1.7B` (`high Repair@4 = 90.0%`, `p = 1.00`, 4.3× cheaper) ties `Sol`, while `Inkling-2-Mini` reaches `93.8%` (`BigCodeBench-Hard`: `50.0%` vs `Sol 46.2%`). On Tier-4 multi-file Docker agents, both `LFM3-1.7B` (`0/200` across all 3 suites) and `Inkling-2-Mini` (`0/80` on `MaxxBench`) collapse to **`0.0%`** vs `Sol 65.0%`.
+- **Self-Repair Dominates Parallel Best-of-N:** At matched budget `N = 4`, execution-guided self-repair beats parallel sampling across every model at **1.9×–3.1× lower cost** (`Luna max`: `+4.03 pp, p = 0.0015`; `LFM3 none`: `+3.07 pp, p = 0.037`).
+- **Overthinking Reversal & False-Pass Pollution:** Unbounded `high` reasoning causes `Inkling-2-Mini` to collapse on `SciCode` (`23.5%`) and `ContestForge` (`15.2%`) compared to bounded `low` (`48.4%` / `31.7%`). Meanwhile, `LFM3-1.7B`'s `~35%` false-pass rate pollutes naive ensembles (`Luna@4 + LFM@4` drops `Luna` from `71.7%` to `61.7%`).
+- **Error Taxonomy (`28,800` Labeled Attempts):** Syntactic/runtime errors decay quickly with `N`, while `incorrect_logic` (`n = 886` groups) and `misunderstanding_specification` (`n = 632` groups) survive with equally high *Confident Consensus* (`max-cluster ≈ 0.635`, `p = 0.926`).
+
+---
+
+## Responsible AI Usage Disclosure
+
+Generative AI coding assistants were used to assist in engineering the evaluation harness, benchmark adapters, isolated Docker runners, and figure-generation utilities. All experimental design decisions, configurations, statistical analyses, and reported results were verified directly against raw execution logs and automated unit tests (`pytest -q`) by the authors, who take full responsibility for the submitted work.

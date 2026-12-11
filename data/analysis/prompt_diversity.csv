@@ -1,0 +1,5 @@
+model_id,reasoning_effort,n,n_tasks,parallel_selected_acc,prompt_div_selected_acc,parallel_oracle_acc,prompt_div_oracle_acc,diff_div_minus_base,diff_ci_low,diff_ci_high,p_value
+gpt-6-luna,none,1,393,0.618957,0.603372,0.618957,0.603372,-0.015585,-0.034033,0.001272,0.095452
+gpt-6-luna,none,2,393,0.665758,0.662532,0.69811,0.700745,-0.003226,-0.021542,0.014405,0.725137
+gpt-6-luna,none,4,393,0.691237,0.68977,0.755507,0.76634,-0.001466,-0.020469,0.017318,0.884058
+gpt-6-luna,none,8,393,0.703414,0.702835,0.788804,0.804071,-0.000579,-0.022221,0.022258,0.96002
